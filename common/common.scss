@@ -5,10 +5,10 @@
 
 body.no-fixed-sections .sidebar-custom-sections {
   [data-section-name]:not(
-    [data-section-name="community"],
-    [data-section-name="general"],
-    [data-section-name="marfeel"]
-  ) {
+      [data-section-name="community"],
+      [data-section-name="general"],
+      [data-section-name="marfeel"]
+    ) {
     display: none;
   }
 }
@@ -87,7 +87,6 @@ body.no-fixed-sections .sidebar-custom-sections {
   [data-section-name="subscription-management"] {
     order: 14;
   }
-  
 
   [data-section-name="implementation-guides"],
   [data-section-name="product-guides"] {
