@@ -16,7 +16,7 @@ Because it's a theme component, there is no standalone dev server — it must be
   - `pnpm exec prettier --check .`
   - `pnpm exec stylelint "**/*.scss"`
   - `pnpm exec ember-template-lint .`
-- CI runs the shared `discourse/.github/.github/workflows/discourse-theme.yml@v1` workflow (see `.github/workflows/discourse-theme.yml`), which handles lint + theme tests. Running `pnpm install` locally is enough to reproduce the lint commands.
+- CI runs the shared `discourse/.github/.github/workflows/discourse-theme.yml` workflow, pinned to a commit (see `.github/workflows/discourse-theme.yml`), which handles lint + theme tests. Running `pnpm install` locally is enough to reproduce the lint commands.
 
 ## Architecture
 

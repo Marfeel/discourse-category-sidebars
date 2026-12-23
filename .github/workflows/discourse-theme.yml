@@ -8,4 +8,4 @@ on:
 
 jobs:
   ci:
-    uses: discourse/.github/.github/workflows/discourse-theme.yml@v1
+    uses: discourse/.github/.github/workflows/discourse-theme.yml@fe6821bdb0b55cb813183b1874b8f39669e7ff84 # v1

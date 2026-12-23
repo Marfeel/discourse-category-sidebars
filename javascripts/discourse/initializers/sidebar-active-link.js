@@ -64,7 +64,7 @@ export default {
 
         clearActiveLinks();
 
-        if (!topicId) {
+        if (!/^\d+$/.test(topicId)) {
           return;
         }
 
