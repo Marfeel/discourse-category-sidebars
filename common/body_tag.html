@@ -6,7 +6,7 @@
       ".sidebar-section-wrapper[data-section-name]"
     );
     sidebarSections.forEach((section) => {
-      const sidebarName = section.dataset.sectionName;
+      const sidebarName = CSS.escape(section.dataset.sectionName);
       const customSidebar = document.querySelector(
         `.sidebar-section-wrapper .custom-sidebar-section[data-sidebar-name="${sidebarName}"]`
       );

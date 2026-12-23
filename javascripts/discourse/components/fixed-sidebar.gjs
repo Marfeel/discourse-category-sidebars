@@ -180,17 +180,18 @@ export default class FixedSidebar extends Component {
   setupContents() {
     schedule("afterRender", () => {
       this.contents.forEach(({ section }) => {
+        const escapedSection = CSS.escape(section);
         const contentElement = document.querySelector(
-          `.custom-sidebar-section[data-sidebar-name="${section}"]`
+          `.custom-sidebar-section[data-sidebar-name="${escapedSection}"]`
         );
 
         if (contentElement) {
           const targetElement = document.querySelector(
-            `.sidebar-section-wrapper[data-section-name="${section}"]`
+            `.sidebar-section-wrapper[data-section-name="${escapedSection}"]`
           );
           if (targetElement) {
             const existingContent = targetElement.querySelector(
-              `.custom-sidebar-section[data-sidebar-name="${section}"]`
+              `.custom-sidebar-section[data-sidebar-name="${escapedSection}"]`
             );
             if (!existingContent) {
               targetElement.appendChild(contentElement.cloneNode(true));
@@ -222,7 +223,7 @@ export default class FixedSidebar extends Component {
   }
 
   createIconSvg(iconId) {
-    const symbolEl = document.querySelector(`symbol#${iconId}`);
+    const symbolEl = document.querySelector(`symbol#${CSS.escape(iconId)}`);
     if (!symbolEl) {
       return null;
     }
@@ -255,7 +256,7 @@ export default class FixedSidebar extends Component {
       const sectionName = summary.textContent.trim();
       const iconId = this.findIcon(sectionName, sidebarName);
 
-      if (iconId && !detail.querySelector(`.d-icon-${iconId}`)) {
+      if (iconId && !detail.querySelector(`.d-icon-${CSS.escape(iconId)}`)) {
         const svg = this.createIconSvg(iconId);
         if (svg) {
           detail.classList.add(`mrf-sidebar-${iconId}`);
